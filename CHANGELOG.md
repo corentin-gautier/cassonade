@@ -2,6 +2,12 @@
 
 All notable changes to Cassonade. Each entry is written by [git-cliff](https://git-cliff.org) from the commit messages.
 
+## [1.28.1](https://github.com/corentin-gautier/cassonade/releases/tag/v1.28.1) - 2026-12-25
+
+### Bug Fixes
+
+* **Lights:** Stop Sodium's warning about the terrain shaders ([8122716](https://github.com/corentin-gautier/cassonade/commit/81227161b5732feb33dab392df78ad0a08888dfc))
+
 ## [1.28.0](https://github.com/corentin-gautier/cassonade/releases/tag/v1.28.0) - 2026-11-23
 
 ### Features
