@@ -150,7 +150,9 @@ def generatePackMeta = tasks.register("generatePackMeta") {
 		def overlays = overlayNames()
 		def meta = [
 			pack: [description: "Cassonade", min_format: 97, max_format: 999],
-			"fabric:overlays": [entries: overlays.collect { [directory: it, condition: [condition: "cassonade:setting", setting: it.substring("setting_".length())]] }]
+			"fabric:overlays": [entries: overlays.collect { [directory: it, condition: [condition: "cassonade:setting", setting: it.substring("setting_".length())]] }
+				// Sodium meshes and draws terrain itself, and warns about a pack replacing the terrain shaders
+				+ [[directory: "without_sodium", condition: [condition: "fabric:not", value: [condition: "fabric:all_mods_loaded", values: ["sodium"]]]]]]
 		]
 		def target = new File(output.get().asFile, "pack.mcmeta")
 		target.parentFile.mkdirs()
